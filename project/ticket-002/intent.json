@@ -12,7 +12,8 @@
     "project/ticket-002/**",
     "TODO.md",
     "project/TICKETS.md",
-    "docs/**"
+    "docs/**",
+    ".governance/docs.json"
   ],
   "forbiddenPaths": [
     "project/ticket-*/user-*.md"

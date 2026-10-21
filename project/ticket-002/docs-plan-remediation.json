@@ -6,14 +6,14 @@
     "owner": "wellmanifest/mcp",
     "scope": "repository",
     "kind": "analysis",
-    "id": "mcp-dockuri-reuse-audit",
-    "path": "docs/ANALYSIS/MCP_DOCKURI_REUSE_AUDIT.md",
+    "id": "mcp-dockuri-reuse-remediation",
+    "path": "docs/ANALYSIS/MCP_DOCKURI_REUSE_REMEDIATION.md",
     "index": "docs/README.md",
-    "standard_revision": "f4cb34926d7369d74b0a1fe09e896a35b72c016c",
+    "standard_revision": "19efafbeb18923cfd51cc69bd519330488500137",
     "policy_sha256": "fac05e720ec49370ba393e817a4a03b895d7ed33828e09b3420f9fcfb09264b0",
     "authority": "read-only-placement-evidence",
     "document_schema": "wellmanifest.docs/document/v2"
   },
   "findings": [],
-  "plan_sha256": "e569a254278e8fb1bbfe8e92a185bb696fac4f221301fe0bf70b9ebe470742f0"
+  "plan_sha256": "712e70a16f3ae9c968f9a6bd1fd09064479b961a2e1a6f83a0432779c61bfc28"
 }

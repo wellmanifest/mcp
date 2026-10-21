@@ -8,7 +8,7 @@
 
 ## Goal and scope
 
-Zbadać, czy standard wellmanifest/mcp jest poprawnie opisany i czy pozwala łatwo reużywać procesy URI z dockuri/dockuri w zadaniach LLM. Wynik: docs/ANALYSIS/MCP_DOCKURI_REUSE_AUDIT.md. Bez zmian w kodzie.
+Zbadać, czy standard wellmanifest/mcp jest poprawnie opisany i czy pozwala łatwo reużywać procesy URI z dockuri/dockuri w zadaniach LLM. Wynik: docs/ANALYSIS/MCP_DOCKURI_REUSE_AUDIT.md i MCP_DOCKURI_REUSE_REMEDIATION.md. Naprawiono też istniejący GOV-DOCS-DRIFT (.governance/docs.json → obsługiwana rewizja 19efafb, ten sam digest polityki). Bez zmian w kodzie.
 
 ## Acceptance criteria
 

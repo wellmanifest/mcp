@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "plan": {
+    "schema": "wellmanifest.docs/delivery-plan/v1",
+    "repository": "wellmanifest/mcp",
+    "owner": "wellmanifest/mcp",
+    "scope": "repository",
+    "kind": "analysis",
+    "id": "mcp-dockuri-reuse-audit",
+    "path": "docs/ANALYSIS/MCP_DOCKURI_REUSE_AUDIT.md",
+    "index": "docs/README.md",
+    "standard_revision": "19efafbeb18923cfd51cc69bd519330488500137",
+    "policy_sha256": "fac05e720ec49370ba393e817a4a03b895d7ed33828e09b3420f9fcfb09264b0",
+    "authority": "read-only-placement-evidence",
+    "document_schema": "wellmanifest.docs/document/v2"
+  },
+  "findings": [],
+  "plan_sha256": "c85e5f2e28d06223e38f7c332998e91dd02a695bcbc508fc1707945fd9e6c7b6"
+}
