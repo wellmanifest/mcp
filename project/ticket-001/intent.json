@@ -1,0 +1,131 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-001",
+  "summary": "Separate MCP URI standard from dockuri/mcp runtime and publish both repositories",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-001/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "CHANGELOG.md",
+    "README.md",
+    "dockuri.yaml",
+    "docs/**",
+    "examples/**",
+    "pyproject.toml",
+    "schemas/**",
+    "src/**",
+    "tests/**",
+    ".governance/manifest.json",
+    ".governance/required-checks.json",
+    ".governance/docs.json"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "placement": {
+    "home": "wellmanifest",
+    "shape": "domain_pack",
+    "adopt": [
+      "wellmanifest/new-project",
+      "wellmanifest/dockuri",
+      "wellmanifest/docs",
+      "wellmanifest/llm"
+    ]
+  },
+  "delivery": {
+    "acceptedBaseSha": "d12a70be5508c3baf5cbfbe09e252c264be3109a",
+    "targetBranch": "main",
+    "outcome": "Publish the MCP URI schema standard separately from dockuri/mcp runtime, verify package separation and real Dockuri examples, request independent protected delivery.",
+    "nonGoals": [
+      "No model weight downloads or hosted inference",
+      "No campaign or merge engine implementation",
+      "No mutation of existing Dockuri runtime repositories"
+    ],
+    "complexity": "L",
+    "estimatedMinutes": 100,
+    "budgets": {
+      "maxImplementationFiles": 15,
+      "maxAffectedComponents": 4,
+      "maxPublicInterfaceChanges": 3,
+      "maxRuntimeDependencies": 2
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "wellmanifest/mcp owns schema-only distribution and normative contracts; dockuri/mcp owns executable server, local model adapter, journal and integration tests.",
+      "components": [
+        {
+          "name": "contract",
+          "paths": [
+            "examples/**"
+          ]
+        },
+        {
+          "name": "schema-package",
+          "paths": [
+            "src/**",
+            "pyproject.toml"
+          ]
+        },
+        {
+          "name": "conformance",
+          "paths": [
+            "tests/**"
+          ]
+        },
+        {
+          "name": "repository-instance",
+          "paths": [
+            ".governance/manifest.json",
+            ".governance/required-checks.json",
+            "README.md",
+            "CHANGELOG.md",
+            "docs/**",
+            ".governance/docs.json"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "registry snapshot v1",
+        "reference MCP tools",
+        "System One and Dockuri adapters"
+      ],
+      "dataChanges": [
+        "Local idempotency journal with execution receipts"
+      ],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Remove adopter configuration; no existing runtime is modified."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "WELLMANIFEST_BASE_SHA=d12a70be5508c3baf5cbfbe09e252c264be3109a python -m pytest -q"
+        ],
+        "evidence": "tests/"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "./project/governance-check.sh"
+        ],
+        "evidence": "docs/FEATURE/MCP_URI_REUSE.md"
+      }
+    ]
+  }
+}

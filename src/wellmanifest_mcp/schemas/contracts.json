@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "registry": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "https://wellmanifest.org/mcp/registry-v1.schema.json",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "revision",
+        "expiresAt",
+        "operations"
+      ],
+      "properties": {
+        "schema": {
+          "const": "wellmanifest.mcp/registry/v1"
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "operations": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 128,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "uri",
+              "description",
+              "owner",
+              "effect",
+              "available",
+              "deploymentRevision",
+              "inputSchema",
+              "outputSchema"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              },
+              "uri": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9+.-]*://[^\\s?#]+$"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              },
+              "owner": {
+                "type": "string",
+                "minLength": 1
+              },
+              "effect": {
+                "enum": [
+                  "read",
+                  "pure",
+                  "mutating"
+                ]
+              },
+              "available": {
+                "type": "boolean"
+              },
+              "unavailableReason": {
+                "type": "string"
+              },
+              "deploymentRevision": {
+                "type": "string",
+                "minLength": 1
+              },
+              "inputSchema": {
+                "type": "object"
+              },
+              "outputSchema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "config": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "catalog",
+        "journal",
+        "decision",
+        "dockuri",
+        "allowed_uris"
+      ],
+      "properties": {
+        "schema": {
+          "const": "wellmanifest.mcp/config/v1"
+        },
+        "catalog": {
+          "type": "string",
+          "minLength": 1
+        },
+        "journal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "execution_timeout": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 120
+        },
+        "allowed_uris": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "decision": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "endpoint",
+            "model"
+          ],
+          "properties": {
+            "endpoint": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model": {
+              "type": "string",
+              "minLength": 1
+            },
+            "backend": {
+              "enum": [
+                "systemone",
+                "ollama"
+              ]
+            },
+            "timeout": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 60
+            },
+            "threshold": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "margin": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "dockuri": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "command"
+          ],
+          "properties": {
+            "command": {
+              "type": "string",
+              "minLength": 1
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -198,7 +198,10 @@
           "README.md",
           "CHANGELOG.md",
           "LICENSE",
-          "dockuri.yaml"
+          "dockuri.yaml",
+          ".governance/manifest.json",
+          ".governance/required-checks.json",
+          ".governance/docs.json"
         ]
       }
     },

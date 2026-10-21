@@ -1,0 +1,85 @@
+{
+  "schema": "wellmanifest.mcp/registry/v1",
+  "revision": "example-not-enrolled",
+  "expiresAt": "2026-10-22T00:00:00Z",
+  "operations": [
+    {
+      "id": "route_candidates",
+      "uri": "proc://uri-router/query/route",
+      "description": "Rank candidate URI processes for a query; rank read status test candidates. Wybierz proces URI dla zadania.",
+      "owner": "dockuri/uri-router-rs",
+      "effect": "pure",
+      "available": false,
+      "unavailableReason": "Example only: verify deployed runtime and refresh expiresAt before enrollment",
+      "deploymentRevision": "not-observed",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query",
+          "candidates"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1
+          },
+          "candidates": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "uri",
+                "description"
+              ],
+              "properties": {
+                "uri": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "status",
+          "ranked"
+        ],
+        "properties": {
+          "status": {
+            "const": "ok"
+          },
+          "ranked": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "uri",
+                "score"
+              ],
+              "properties": {
+                "uri": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "score": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

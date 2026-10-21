@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wellmanifest-mcp"
+version = "0.1.0"
+description = "Schema-only standard for MCP URI reuse; runtime lives in dockuri/mcp"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8", "jsonschema>=4.23,<5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+wellmanifest_mcp = ["schemas/*.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+addopts = "-p wellmanifest_governance"
+
+[tool.wellmanifest]
+standard = "0.20.101"
+revision = "f784faecc05879fcec004eb76073305eb6507a3d"
+gate = "project/governance-check.sh"
