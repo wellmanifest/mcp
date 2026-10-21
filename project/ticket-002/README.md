@@ -13,6 +13,7 @@ Zbadać, czy standard wellmanifest/mcp jest poprawnie opisany i czy pozwala łat
 ## Acceptance criteria
 
 - [ ] AC-01: Scope is approved by a human owner.
+- [x] AC-03: Normatywne mapowanie Dockuri → registry/v1 w docs/FEATURE/MCP_DOCKURI_MAPPING.md (krok 1 planu).
 - [x] AC-02: Raport analizy z dowodami z żywego dockuri-mcp jest w docs/ANALYSIS.
 
 ## Tracking boundary

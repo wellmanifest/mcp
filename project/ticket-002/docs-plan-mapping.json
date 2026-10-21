@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "plan": {
+    "schema": "wellmanifest.docs/delivery-plan/v1",
+    "repository": "wellmanifest/mcp",
+    "owner": "wellmanifest/mcp",
+    "scope": "repository",
+    "kind": "feature",
+    "id": "mcp-dockuri-mapping",
+    "path": "docs/FEATURE/MCP_DOCKURI_MAPPING.md",
+    "index": "docs/README.md",
+    "standard_revision": "19efafbeb18923cfd51cc69bd519330488500137",
+    "policy_sha256": "fac05e720ec49370ba393e817a4a03b895d7ed33828e09b3420f9fcfb09264b0",
+    "authority": "read-only-placement-evidence",
+    "document_schema": "wellmanifest.docs/document/v2"
+  },
+  "findings": [],
+  "plan_sha256": "b5440cb9e935039b94f02c9595b7db024247749f2a6b05020dff751fca6ab6a1"
+}
