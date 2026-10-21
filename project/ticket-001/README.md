@@ -3,7 +3,7 @@
 - **ID**: ticket-001
 - **Owner**: agent:codex
 - **Status**: IN_PROGRESS
-- **Workflow state**: VALIDATION
+- **Workflow state**: PUBLICATION
 - **Created**: 2026-10-21
 
 ## Goal and scope
@@ -33,3 +33,13 @@ integration ticket prospectively owns the exact manifest and required-check
 instance paths. This is required to finish the requested new repository, not a
 change to managed pins, checks, protected policy or another writer's scope.
 The implementation retains the existing governance workflow job names.
+
+## Accepted continuation 2026-10-21
+
+SESSION_EXECUTION_AUTHORIZATION: user explicitly requests splitting implementation
+into dockuri/mcp, testing ../examples, and
+publication. This supersedes the original no-publication slice. Keep this ticket
+for the standard; runtime has its own allocator ticket and worktree.
+
+- [x] AC-04: Standard wheel contains schemas only; runtime consumes that package.
+- [ ] AC-05: Both repositories published as PRs; protected merge independently observed or exact blocker retained.

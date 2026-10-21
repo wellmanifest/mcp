@@ -1,7 +1,7 @@
 {
   "schema": "new-project.intent/v3",
   "ticket": "ticket-001",
-  "summary": "MCP URI reuse contracts and local System One decisions",
+  "summary": "Separate MCP URI standard from dockuri/mcp runtime and publish both repositories",
   "workstream": "integration",
   "classification": {
     "kind": "FEATURE",
@@ -35,7 +35,6 @@
   "placement": {
     "home": "wellmanifest",
     "shape": "domain_pack",
-    "runtimeOwner": "subactor",
     "adopt": [
       "wellmanifest/new-project",
       "wellmanifest/dockuri",
@@ -46,12 +45,11 @@
   "delivery": {
     "acceptedBaseSha": "d12a70be5508c3baf5cbfbe09e252c264be3109a",
     "targetBranch": "main",
-    "outcome": "Local tested MCP URI reuse standard, schemas and reference adapter for local System One selection and delegated Dockuri execution.",
+    "outcome": "Publish the MCP URI schema standard separately from dockuri/mcp runtime, verify package separation and real Dockuri examples, request independent protected delivery.",
     "nonGoals": [
-      "No production model weights download or hosted inference",
-      "No implementation of another campaign or merge engine",
-      "No remote creation or publication in this slice",
-      "No mutation of existing Dockuri repositories"
+      "No model weight downloads or hosted inference",
+      "No campaign or merge engine implementation",
+      "No mutation of existing Dockuri runtime repositories"
     ],
     "complexity": "L",
     "estimatedMinutes": 100,
@@ -63,7 +61,7 @@
     },
     "architecture": {
       "status": "accepted",
-      "decision": "Standard package with reference MCP facade; local System One chooses registry IDs; Dockuri remains executor; independent controller retains mutation/publication authority.",
+      "decision": "wellmanifest/mcp owns schema-only distribution and normative contracts; dockuri/mcp owns executable server, local model adapter, journal and integration tests.",
       "components": [
         {
           "name": "contract",
@@ -72,7 +70,7 @@
           ]
         },
         {
-          "name": "reference-adapter",
+          "name": "schema-package",
           "paths": [
             "src/**",
             "pyproject.toml"
@@ -112,10 +110,7 @@
       },
       "rollback": "Remove adopter configuration; no existing runtime is modified."
     },
-    "runtimeDependencies": [
-      "jsonschema",
-      "mcp"
-    ],
+    "runtimeDependencies": [],
     "validation": [
       {
         "criterion": "AC-01",

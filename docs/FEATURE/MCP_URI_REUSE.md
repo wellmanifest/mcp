@@ -3,96 +3,83 @@
   "schema": "wellmanifest.docs/document/v2",
   "id": "mcp-uri-reuse",
   "kind": "feature",
-  "version": 1,
+  "version": 2,
   "title": "MCP URI reuse with local decisions",
   "status": "proposed",
   "owner": "wellmanifest/mcp",
   "scope": "repository",
   "updated": "2026-10-21",
-  "source_revision": "d12a70be5508c3baf5cbfbe09e252c264be3109a",
+  "source_revision": "1bf16ea7a81cb2c6645f65b73be2999c56e7d87c",
   "priority": "P1",
-  "evidence": ["repo://wellmanifest/mcp/tests/test_contracts.py", "repo://wellmanifest/mcp/tests/test_mcp.py"]
+  "evidence": [
+    "repo://wellmanifest/mcp/tests/test_contracts.py",
+    "repo://wellmanifest/mcp/src/wellmanifest_mcp/schemas/contracts.json"
+  ]
 }
 ---
 
-# MCP URI reuse with local decisions
+# MCP URI reuse standard
 
 <!-- docs:section summary -->
-## Cel i rezultat
+## Ownership
 
-Pakiet definiuje katalog dostępnych operacji i referencyjną fasadę MCP dla Dockuri.
-Lokalny model wybiera istniejącą operację lub odmawia wyboru. Polityka hosta oraz
-kontroler właściciela, a nie model, decydują o wykonaniu.
+wellmanifest/mcp owns registry/configuration schemas, normative behavior and
+schema conformance. [dockuri/mcp](https://github.com/dockuri/mcp) owns the server,
+local model adapters, executor, journal, package entrypoint and live examples.
+The standard wheel has no executable Python modules or runtime dependencies.
 
 <!-- docs:section details -->
-## Zakres i rozwiązanie
+## Contract
 
-Katalog zachowuje URI, właściciela, efekt, schematy, rewizję wdrożenia i termin
-ważności. Nie zawiera kodu wykonawczego ani zdalnych referencji schematów.
-Wyszukiwanie nie dopełnia listy przypadkowymi operacjami.
+Consumers MUST retain operation ID, URI, owner, effect, availability, deployment
+revision, expiry and input/output schemas. IDs and URIs MUST be unique. An
+unavailable operation MUST have a reason. Embedded schemas MUST be valid Draft
+2020-12 without references; inputs MUST describe objects. Expired snapshots MUST
+be refused. Shape validation alone does not enforce these semantic invariants.
 
-`registry_search` zwraca kontrakt i digest. `task_plan` używa lokalnego System One
-albo jawnie wybranego Ollama. Kandydaci są ograniczeni; istnieje opcja `none`.
-System One wymaga poprawnego rozkładu, progu i marginesu. Nie używamy pola
-`confidence`, którego znaczenie różni się między implementacjami. Progi wymagają
-kalibracji. Cache ma limit 128 wpisów i 30 sekund, wiąże katalog, model i politykę.
-Ollama pozostaje doradcza, bez deklarowanych prawdopodobieństw.
+`registry_search` returns relevant available operations and the catalog digest.
+It MUST NOT fill an empty result with unrelated operations. `task_plan` returns
+an advisory existing ID or abstention, never authority. Local System One choices
+require a valid distribution, threshold and margin; provider confidence fields
+are not interchangeable. Ollama is an explicit generative alternative and MUST
+NOT claim calibrated probability. Hosted fallback is outside this contract.
 
-Wykonanie wymaga zgodnych parametrów, aktualnego digestu, identyfikatora żądania
-i listy URI dozwolonych przez hosta. Referencja dopuszcza tylko `read`/`pure`.
-Deleguje do istniejącego `dockuri_call_uri` przez trwałą sesję SDK MCP.
-SQLite umożliwia odtworzenie wyniku; timeout pozostawia `uncertain` bez ponawiania.
-Kwit nie jest zatwierdzeniem.
+`task_execute` MUST recheck the current digest, freshness, declared effect, host
+allowlist and input schema. The initial runtime permits only `read` and `pure`.
+Mutations require their existing protected owner/controller. Catalog entries
+contain no commands. Unknown effects MUST NOT default to read/pure.
 
-Dla codziennego developmentu docelowy łańcuch jest następujący:
+Execution results MUST preserve nested failures. `completed` requires explicit
+successful downstream execution evidence. A schema-valid response without that
+evidence is `returned`; interruption or ambiguous output is `uncertain`.
+`task_status` observes the durable receipt. Identical request IDs bind the exact
+catalog/operation/input, replay prior outcomes and MUST NOT repeat uncertain
+operations automatically. Receipts are not signatures or merge approvals.
 
-1. Odczytaj otwarte issue, repozytorium, HEAD i kryteria odbioru.
-2. Znajdź dostępny proces, zweryfikuj schemat, zakres i właściciela.
-3. Wybierz operację lokalnym modelem; przy niepewności wróć do analizy.
-4. Przekaż mutację do istniejącego kontrolera Willmana z budżetem i fencingiem.
-5. Obserwuj trwałe ID zadania, testy i przygotowany PR.
-6. Publikuj wyłącznie przez niezależny Validator i potwierdź rezultat.
-
-Kroki 4–6 wymagają integracji istniejących kontrolerów adoptera.
+The schema-only distribution remains `wellmanifest-mcp==0.1.0`; JSON wire IDs
+remain unchanged. The previously unpublished prototype entrypoint
+`wellmanifest_mcp.mcp` is removed. Install `dockuri-mcp-gateway` and use that
+command; the existing downstream `dockuri-mcp` command is distinct.
 
 <!-- docs:section validation -->
-## Weryfikacja
+## Conformance
 
-Testy kontraktów, HTTP System One i stdio MCP wykorzystują oznaczone fixtures.
-Polecenie uruchomienia z bazą Git znajduje się w README. Brama governance sprawdza
-przypięty new-project 0.20.101.
+`tests/test_contracts.py` checks schema validity, the disabled example and missing
+admission fields. Runtime conformance belongs to dockuri/mcp and tests semantic
+invariants, local model protocol, stdio transport, replay and failure handling.
+Its live example probes Dockuri before enabling an expiring router entry.
 
-Próba rzeczywistego MCP → Dockuri → Rust zwróciła ranking kandydatów zgodny
-ze schematem (`_mcp_duration_ms: 58.712`). Wynik ma `status: returned`, ponieważ
-Dockuri nie przekazał pola `executed`; nie jest to dowód zakończenia issue.
-
-Istniejący lokalny Ollama `qwen2.5:1.5b` wybrał właściwy proces w dwóch małych
-próbach EN/PL i odmówił dla zadania publikacji strony. Pierwsza odpowiedź trwała
-35.87 s, kolejna 302.77 ms, odmowa 193.00 ms. `qwen3.5:0.8b` odmówił również
-przy pasującym zadaniu (7.56 s). To dowód integracji, nie benchmark jakości ani
-przewagi szybkości. Prawdziwy lokalny model System One/Jev nie był wdrażany;
-jego adapter ma test komunikacji HTTP z fixture. Wagi nie były pobierane.
-Brak konfiguracji modelu, timeout, nieznany kandydat, niedostępna operacja lub
-przeterminowany katalog nie mogą zmienić się w deklarację wykonania.
+Build the standard wheel and inspect its contents: only JSON schemas and package
+metadata may remain. The runtime MUST consume this dependency without duplicating
+schemas. Managed governance and documentation checks remain required.
 
 <!-- docs:section risks -->
-## Ryzyka i następny krok
+## Remaining autonomy work
 
-Do pełnej autonomii nadal potrzebne są:
-
-- Naprawy prawdziwości statusów i testów zgodności w Dockuri wskazane w audycie;
-  ta fasada ich nie usuwa z innych klientów.
-- Wystawienie kwalifikacji, uruchomienia i obserwacji kampanii Willmana jako
-  typowanych URI, z idempotencją, zakresem i aktualnym fencingiem.
-- Zaufany producent katalogu: dostępność oparta na próbie runtime, rewizji
-  connectora i ważności obserwacji; sama deklaracja katalogu nie jest dowodem.
-- Lokalny model System One i benchmark na zadaniach PL/EN: trafność, abstencja,
-  odsetek błędnych decyzji, p50/p95 i koszt. Mała próba nie dowodzi przyspieszenia.
-- Niezależny Validator dla docelowych repozytoriów oraz obserwacja merge.
-- Równoległe wykonywanie rozłącznych operacji w istniejącym schedulerze; trwałe
-  checkpointy, kontrola budżetu i wznowienie bez powtarzania skutków.
-
-Najpierw należy wdrożyć odczyty i pomiary w trybie obserwacyjnym, potem jedną
-ograniczoną kampanię `prepare`. Model nie może rozszerzać zakresu ani zgody.
-Rollback polega na usunięciu konfiguracji adoptera; istniejące repozytoria Dockuri
-oraz usługi modelowe nie są modyfikowane przez instalację tego pakietu.
+A published contract does not deploy Jev/System One, install missing connectors,
+expose Willman campaign controls or establish protected merge approval. Those
+require the owning runtime and independent controller. Registry producers need
+real runtime availability evidence. Representative PL/EN calibration, p50/p95
+latency and end-to-end delivery measurements are still needed before claiming
+faster autonomous development. Reverting the split requires reinstalling the
+previous local prototype; no existing service is changed by this standard.
