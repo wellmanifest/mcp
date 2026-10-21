@@ -40,7 +40,8 @@ Odpowiada na ustalenia S1–S8 z [audytu](MCP_DOCKURI_REUSE_AUDIT.md).
    registry/v1 z efektami i schematami. (S1, S3)
 3. **dockuri/dockuri:** uzupełnić opisy i schematy procesów Rust; ujednolicić
    wersjonowanie URI albo poprawić wzorzec w `registry.schema.json`. (S3, S4)
-4. **dockuri/dockuri:** dispatch zdań filtruje po efekcie, propaguje
+4. **wellmanifest/dockuri** (serwer `dockuri-mcp`) i **dockuri/dockuri**
+   (katalog, prompt registry): dispatch zdań filtruje po efekcie, propaguje
    zagnieżdżone błędy, egzekwuje `dry_run`, indeksuje pełny katalog;
    conformance nie daje `PASS` przy mutacji dla intencji odczytu. (S5–S7)
 5. **dockuri/mcp:** zainstalować gateway z jednym kanarkiem `read`
