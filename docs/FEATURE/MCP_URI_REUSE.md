@@ -8,7 +8,7 @@
   "status": "proposed",
   "owner": "wellmanifest/mcp",
   "scope": "repository",
-  "updated": "2026-10-21",
+  "updated": "2026-12-31",
   "source_revision": "1bf16ea7a81cb2c6645f65b73be2999c56e7d87c",
   "priority": "P1",
   "evidence": [
@@ -60,6 +60,20 @@ The schema-only distribution remains `wellmanifest-mcp==0.1.0`; JSON wire IDs
 remain unchanged. The previously unpublished prototype entrypoint
 `wellmanifest_mcp.mcp` is removed. Install `dockuri-mcp-gateway` and use that
 command; the existing downstream `dockuri-mcp` command is distinct.
+
+### Single-file scenario profile (`cotutorial.md` / `COTUTORIAL.md` / `*.cotutorial.md`)
+
+When an MCP server exposes file-backed runbooks alongside CLI parity:
+
+- A read-only planning tool (for example `markdown_plan`) accepts `{"path": "..."}`
+  with `additionalProperties: false`, extracts and validates the single fenced
+  `json` plan block, computes execution waves, and MUST return
+  `execution_authorized: false`. It MUST NOT execute embedded shell blocks or
+  mutate external state.
+- Any mutating execution of a scenario file MUST route through the grant-bound
+  execution surface (separate tool/profile requiring an explicit owner grant,
+  contract check, and exact-input receipt), preserving strict read/mutate
+  separation with the CLI (`cotutorial verify` vs `cotutorial run`).
 
 <!-- docs:section validation -->
 ## Conformance
